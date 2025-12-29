@@ -1,30 +1,4 @@
-/*-----------------------------------------------------------------
 
-Template Name: Digtek - Digital Marketing Agency Html Template
-Author:  Gramentheme
-Author URI: https://themeforest.net/user/Gramentheme/portfolio
-Version: 1.0.0
-Description: Digtek - Digital Marketing Agency Html Template<
-
--------------------------------------------------------------------
-CSS TABLE OF CONTENTS
--------------------------------------------------------------------
-
-01. header
-02. magnificPopup
-03. counter up
-04. wow animation
-05. nice select
-06. swiper slider
-07. project hover
-08. search popup
-09. mousecursor 
-10. back too top
-11. circle progressbar
-12. preloader 
-
-
-------------------------------------------------------------------*/
 
 (function($) {
     "use strict";

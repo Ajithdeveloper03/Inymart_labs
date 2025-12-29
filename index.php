@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--<< Header Area >>-->
 
 <head>
     <!-- ========== Meta Tags ========== -->
@@ -10,9 +9,9 @@
     <meta name="author" content="Inymart ">
     <meta name="description" content="Inymart Labs">
     <!-- ======== Page title ============ -->
-    <title>Inymart</title>
+    <title>Inymart Labs</title>
     <!--<< Favcion >>-->
-    <link rel="shortcut icon" href="assets/img/favicon.svg">
+    <link rel="shortcut icon" href="assets/img/logo.png">
     <!--<< Bootstrap min.css >>-->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <!--<< All Min Css >>-->
@@ -34,11 +33,63 @@
     <!--<< Main.css >>-->
     <link rel="stylesheet" href="assets/css/main.css">
 
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </head>
 
 <body>
+    <!-- popup -->
+    <!-- SINGLE POPUP -->
+    <div class="agntix-popup-overlay" id="popupOverlay">
+        <div class="agntix-popup">
+            <button class="popup-close" id="closePopup">×</button>
 
+            <h2 class="popup-title">Talk. Optimize. Grow</h2>
+            <p class="popup-subtitle">
+                Tell us what’s slowing you down. We’ll take care of the rest
+            </p>
+
+            <form class="popup-form" action="popup-mail.php" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required />
+                <input type="email" name="email" placeholder="Email Address" required />
+                <input type="tel" name="phone" placeholder="Phone Number" />
+                <textarea name="message" placeholder="Briefly describe your requirement"></textarea>
+
+                <button type="submit" class="agntix-btn popup-submit">
+                    Submit →
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const popupOverlay = document.getElementById("popupOverlay");
+            const closePopup = document.getElementById("closePopup");
+
+            document.querySelectorAll(".popup-trigger").forEach(btn => {
+                btn.addEventListener("click", e => {
+                    e.preventDefault();
+                    popupOverlay.classList.add("active");
+                });
+            });
+
+            closePopup.addEventListener("click", () => {
+                popupOverlay.classList.remove("active");
+            });
+
+            popupOverlay.addEventListener("click", e => {
+                if (e.target === popupOverlay) {
+                    popupOverlay.classList.remove("active");
+                }
+            });
+        });
+    </script>
+
+
+
+    <!-- popup-end -->
     <!-- Preloader Start -->
     <div id="preloader" class="preloader">
         <div class="animation-preloader">
@@ -100,7 +151,6 @@
         </div>
     </div>
 
-
     <!-- Back To Top Start -->
     <button id="back-top" class="back-to-top">
         <i class="fa-regular fa-arrow-up"></i>
@@ -117,7 +167,7 @@
                 <div class="offcanvas__content">
                     <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
                         <div class="offcanvas__logo">
-                            <a href="index.html">
+                            <a href="index.php">
                                 <img src="assets/img/logo.png" alt="logo-img" width="150">
                             </a>
                         </div>
@@ -128,8 +178,7 @@
                         </div>
                     </div>
                     <p class="text d-none d-xl-block">
-                        Nullam dignissim, ante scelerisque the is euismod fermentum odio sem semper the is erat, a
-                        feugiat leo urna eget eros. Duis Aenean a imperdiet risus.
+                        Inymart Labs is a next-generation Search Visibility & Web Traffic Generation company helping brands dominate Google Search, Google Maps, Voice Search (Alexa, Google assistant & Siri) and AI-based Search Engines such as ChatGPT, Gemini, Copilot, Perplexity, Claude, Grok and DeepSeek.
                     </p>
                     <div class="mobile-menu fix mb-3"></div>
                     <div class="offcanvas__contact">
@@ -140,7 +189,7 @@
                                     <i class="fal fa-map-marker-alt"></i>
                                 </div>
                                 <div class="offcanvas__contact-text">
-                                    <a target="_blank" href="#">Main Street, Melbourne, Australia</a>
+                                    <a target="_blank" href="#">No.17, C3, 3rd Floor, Ayodhya Complex, Thennur High Road, Srinivasapuram, Tennur, Tiruchirappalli, Tamil Nadu 620017.</a>
                                 </div>
                             </li>
                             <li class="d-flex align-items-center">
@@ -148,8 +197,7 @@
                                     <i class="fal fa-envelope"></i>
                                 </div>
                                 <div class="offcanvas__contact-text">
-                                    <a href="mailto:info@example.com"><span
-                                            class="mailto:info@example.com">info@example.com</span></a>
+                                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ceo@inymartlabs.com" target="_blank"><span>ceo@inymartlabs.com</span></a>
                                 </div>
                             </li>
                             <li class="d-flex align-items-center">
@@ -157,7 +205,7 @@
                                     <i class="fal fa-clock"></i>
                                 </div>
                                 <div class="offcanvas__contact-text">
-                                    <a target="_blank" href="#">Mod-friday, 09am -05pm</a>
+                                    <a target="_blank" href="#">Mon-Sat, 10am -6.30pm</a>
                                 </div>
                             </li>
                             <li class="d-flex align-items-center">
@@ -165,7 +213,7 @@
                                     <i class="far fa-phone"></i>
                                 </div>
                                 <div class="offcanvas__contact-text">
-                                    <a href="tel:+11002345909">+11002345909</a>
+                                    <a href="tel:+919994723446">+91 9994723446</a>
                                 </div>
                             </li>
                         </ul>
@@ -173,14 +221,13 @@
 
                         </div>
                         <div class="main-button">
-                            <a href="contact.html"> <span class="theme-btn"> Get Started </span><span
-                                    class="arrow-btn"><i class="fa-regular fa-arrow-up-right"></i></span></a>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ceo@inymartlabs.com" target="_blank"> <span class="theme-btn ">ceo@inymartlabs.com </span></a>
                         </div>
                         <div class="social-icon d-flex align-items-center">
-                            <a href="#"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#"><i class="fab fa-twitter"></i></a>
-                            <a href="#"><i class="fab fa-youtube"></i></a>
-                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://www.facebook.com/profile.php?id=61583856676865" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/inymart_labs/" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/@InymartLabs" target="_blank"><i class="fab fa-youtube"></i></a>
+                            <a href="https://www.linkedin.com/company/inymartlabs/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
                         </div>
                     </div>
                 </div>
@@ -195,10 +242,10 @@
             <div class="mega-menu-wrapper">
                 <div class="header-main">
                     <div class="logo">
-                        <a href="index.html" class="header-logo">
+                        <a href="index.php" class="header-logo">
                             <img src="assets/img/logo.png" alt="logo-img" width="200">
                         </a>
-                        <a href="index.html" class="header-logo-2">
+                        <a href="index.php" class="header-logo-2">
                             <img src="assets/img/logo.png" alt="logo-img" width="200">
                         </a>
                     </div>
@@ -206,54 +253,53 @@
                         <div class="main-menu">
                             <nav id="mobile-menu">
                                 <ul>
-                                    <li class=" active menu-thumb">
-                                        <a href="index.php">
+                                    <li class="">
+                                        <a href="#home">
                                             Home
-                                            
+
                                         </a>
-                                        
-                                        
+
+
                                     </li>
-                                    <li class=" active menu-thumb">
-                                        <a href="index.php">
+                                    <li class="">
+                                        <a href="#about">
                                             About us
-                                            
+
                                         </a>
-                                        
-                                        
+
+
+                                    </li>
+
+                                    <li>
+                                        <a href="#why-choose-us">
+                                            Why choose us
+
+                                        </a>
+
                                     </li>
                                     <li class="has-dropdown">
-                                        <a href="news.html">
+                                        <a href="#services">
                                             Services
                                             <i class="fa-solid fa-chevron-down"></i>
                                         </a>
                                         <ul class="submenu">
-                                            <li><a href="about.html">Basic Package</a></li>
-                                            <li><a href="team.html">Premium Package</a></li>
-                                            <li><a href="team-details.html">Ecommerce Package</a></li>
-                                           
+                                            <li><a href="#services">Basic Package</a></li>
+                                            <li><a href="#services">Premium Package</a></li>
+                                            <li><a href="#services">Ecommerce Package</a></li>
+
                                         </ul>
                                     </li>
                                     <li>
-                                        <a href="service-details.html">
-                                            Why choose us
-                                            
-                                        </a>
-                                        
-                                    </li>
-                                    
-                                    <li>
-                                        <a href="contact.html">Contact Us</a>
+                                        <a href="#contact">Contact Us</a>
                                     </li>
                                 </ul>
                             </nav>
                         </div>
                     </div>
                     <div class="header-right d-flex justify-content-end align-items-center">
-                        
+
                         <div class="main-button">
-                            <a href="contact.html"> <span class="theme-btn"> Get Started </span><span
-                                    class="arrow-btn"><i class="fa-regular fa-arrow-up-right"></i></span></a>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ceo@inymartlabs.com" target="_blank"> <span class="theme-btn" style="text-transform: none;">ceo@inymartlabs.com</span></a>
                         </div>
                         <div class="header__hamburger d-xl-none my-auto">
                             <div class="sidebar__toggle">
@@ -266,184 +312,29 @@
         </div>
     </header>
 
-    <!-- Search Area Start -->
-    <!-- <div class="search-wrap">
-        <div class="search-inner">
-            <i class="fas fa-times search-close" id="search-close"></i>
-            <div class="search-cell">
-                <form method="get">
-                    <div class="search-field-holder">
-                        <input type="search" class="main-search-input" placeholder="Search...">
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div> -->
-
     <!-- Hero Section Start -->
-   <section class="agntix-hero agntix-hero-dark">
+    <section class="agntix-hero agntix-hero-dark">
 
-  <!-- MOVING TITLE -->
-  <h1 class="agntix-marquee">
-    <span>AGNTIX · STUDIO · DESIGN · AGNTIX · STUDIO · DESIGN ·</span>
-  </h1>
+        <div class="agntix-main-title-block">
+            <h1 class="agntix-main-title">AI-DRIVEN WEB TRAFFIC GENERATION COMPANY</SPAN></h1>
+            <p class="agntix-subtitle">Let’s talk! No bots. No waiting. Just real humans helping you grow</p>
+            <a href="#" class="agntix-btn  popup-trigger">Work With Us →</a>
 
-  <!-- IMAGE LAYER -->
-  <div class="agntix-cursor-layer"></div>
+        </div>
 
-  <!-- CTA -->
-  <div class="agntix-cta-block">
-    <p>Designing advanced & intuitive digital ecosystems.</p>
-    <a href="#" class="agntix-btn">Explore work</a>
-  </div>
+        <div class="agntix-cursor-layer"></div>
 
-</section>
-
-    <!-- Marque Section Start -->
-    <div class="marquee-section-1">
-        <div class="mycustom-marque style-2">
-            <div class="scrolling-wrap">
-                <div class="comm">
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                </div>
-                <div class="comm">
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                </div>
-                <div class="comm">
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                </div>
-                <div class="comm">
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                </div>
-            </div>
-        </div>
-        <div class="mycustom-marque style-3">
-            <div class="scrolling-wrap">
-                <div class="comm">
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                </div>
-                <div class="comm">
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                </div>
-                <div class="comm">
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                </div>
-                <div class="comm">
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                    <div class="cmn-textslide"><img src="assets/img/star.png" alt="img">THE BEST SOULTION</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Service Section Start -->
-    <section class="service-section fix section-padding">
-        <div class="left-shape float-bob-y">
-            <img src="assets/img/service/left-shape.png" alt="img">
-        </div>
-        <div class="right-shape">
-            <img src="assets/img/service/right-shape.png" alt="img">
-        </div>
-        <div class="bg-shape">
-            <img src="assets/img/service/bg-shape.png" alt="img">
-        </div>
-        <div class="container">
-            <div class="section-title-area">
-                <div class="section-title">
-                    <div class="sub-title wow fadeInUp">
-                        <span>WHY services uS</span>
-                    </div>
-                    <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                        Use SEO to Drive Growth <br> at Your Business
-                    </h2>
-                </div>
-                <p class="wow fadeInUp" data-wow-delay=".5s">
-                    Pellentesque ut vehicula sapien <br> dictumst. Maecenas ante.
-                </p>
-            </div>
-            <div class="row">
-                <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
-                    <div class="service-box-items">
-                        <div class="icon">
-                            <img src="assets/img/service/icon-1.png" alt="img">
-                        </div>
-                        <div class="content">
-                            <h4><a href="service-details.html">Digital Marketing</a></h4>
-                            <p>Lorem dolor amet consectetur read adipiscing any more elit.</p>
-                            <a href="service-details.html" class="link-btn">Read More <i
-                                    class="fa-regular fa-arrow-right-long"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
-                    <div class="service-box-items">
-                        <div class="icon">
-                            <img src="assets/img/service/icon-2.png" alt="img">
-                        </div>
-                        <div class="content">
-                            <h4><a href="service-details.html">SEO Analytics</a></h4>
-                            <p>Lorem dolor amet consectetur read adipiscing any more elit.</p>
-                            <a href="service-details.html" class="link-btn">Read More <i
-                                    class="fa-regular fa-arrow-right-long"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".7s">
-                    <div class="service-box-items">
-                        <div class="icon">
-                            <img src="assets/img/service/icon-3.png" alt="img">
-                        </div>
-                        <div class="content">
-                            <h4><a href="service-details.html">Social Marketing</a></h4>
-                            <p>Lorem dolor amet consectetur read adipiscing any more elit.</p>
-                            <a href="service-details.html" class="link-btn">Read More <i
-                                    class="fa-regular fa-arrow-right-long"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </section>
 
+
     <!-- About Section Start -->
-    <section class="about-section fix section-padding" style="background-image: url('assets/img/about/about-bg.png');">
+    <section id="about" class="about-section fix section-padding" style="background-image: url('assets/img/about/about-bg.png');">
         <div class="left-shape float-bob-y">
             <img src="assets/img/about/left-shape.png" alt="img">
         </div>
         <div class="container">
             <div class="brand-wrapper">
-                <h4 class="brand-title">1k + Brands Trust Us</h4>
+                <h4 class="brand-title">50 + Brands Trust Us</h4>
                 <div class="swiper brand-slider">
                     <div class="swiper-wrapper">
                         <div class="swiper-slide">
@@ -466,28 +357,68 @@
                                 <img src="assets/img/brand/04.png" alt="img">
                             </div>
                         </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/05.png" alt="img">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/06.png" alt="img">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/07.png" alt="img">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/08.png" alt="img">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/09.png" alt="img">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/10.png" alt="img">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/11.webp" alt="img">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/12.webp" alt="img">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/13.png" alt="img">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="brand-img center">
+                                <img src="assets/img/brand/14.png" alt="img">
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
             <div class="about-wrapper">
-                <div class="row g-4">
+                <div class="row g-4 " style="justify-content: center; align-items:center;">
                     <div class="col-lg-6">
-                        <div class="about-image">
-                            <img src="assets/img/ceo.png" width="400" alt="img" class="wow img-custom-anim-left"
-                                data-wow-duration="1.5s" data-wow-delay="0.3s">
-                            <div class="bg-shape">
-                                <img src="assets/img/about/bg-shape.png" alt="img">
-                            </div>
-                            <div class="grap-shape float-bob-x">
-                                <img src="assets/img/about/grap.png" alt="img">
-                            </div>
-                            <div class="box-shape float-bob-y">
-                                <img src="assets/img/about/box-shape.png" alt="img">
-                            </div>
-                            <div class="emoji-shape">
-                                <img src="assets/img/about/emoji.png" alt="img">
-                            </div>
+                        <div class="about-image wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay="0.3s">
+                            <img src="assets/img/about.png" alt="image" style="width:100%; height: 400px;
+                            max-width:600px;object-fit: cover; border-radius: 20px; box-shadow: 0px 0px 18px black;">
                         </div>
+
                     </div>
                     <div class="col-lg-6">
                         <div class="about-content">
@@ -496,40 +427,18 @@
                                     <span>ABOUT COMPANY</span>
                                 </div>
                                 <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                                    Inymart Labs – AI-Driven Web Traffic Generation Company 
+                                    Digital Visibility Company
                                 </h2>
                             </div>
-                            <p class="mt-3 mb-5 mt-md-0 wow fadeInUp" data-wow-delay=".5s">
-                               Inymart Labs is a next-generation Search Visibility & Web Traffic Generation company helping brands dominate Google Search, Google Maps, Voice Search (Alexa, Google assistant & Siri) and AI-based Search Engines such as ChatGPT, Gemini, Copilot, Perplexity, Claude, Grok and DeepSeek. 
-
-We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere your customer searches in the online world. Founded in 2016, Inymart Labs brings over 9 years of hands-on experience with clients across India, UAE, and the USA, delivering measurable visibility, leads, and conversions through data-led search growth systems delivering real visibility, relevant website traffic, and higher conversion rates.
+                            <p class="mt-3 mb-2 mt-md-0 wow fadeInUp" data-wow-delay=".5s" style="font-size: 18px;">
+                                Founded in 2016, <b>Inymart Labs</b> brings over 9+ years of proven expertise, serving clients across India, UAE, UK, and the USA, delivering measurable visibility, qualified leads, and higher conversion rates through data-driven search strategies.
+                            </p>
+                            <p class="mt-3  mt-md-0 wow fadeInUp" data-wow-delay=".5s" style="font-size: 18px;">
+                                We integrate <b>SEO, Local SEO, AI Search Optimization, and Generative Engine Optimization (GEO)</b> to ensure your business dominates every search platform your customers use.
 
 
                             </p>
-                            <!-- <div class="circle-progress-bar-wrapper">
-                                <div class="single-circle-bar wow fadeInUp" data-wow-delay=".3s">
-                                    <div class="circle-bar" data-percent="65" data-duration="2000">
-                                    </div>
-                                    <div class="content">
-                                        <h6>
-                                            Paid search <br> marketing
-                                        </h6>
-                                    </div>
-                                </div>
-                                <div class="single-circle-bar wow fadeInUp" data-wow-delay=".5s">
-                                    <div class="circle-bar" data-percent="95" data-duration="2000">
-                                    </div>
-                                    <div class="content">
-                                        <h6>
-                                            Search engine <br> optimization
-                                        </h6>
-                                    </div>
-                                </div>
-                            </div> -->
-                            <div class="main-button wow fadeInUp" data-wow-delay=".3s">
-                                <a href="about.html"> <span class="theme-btn"> EXPLORE MORE </span><span
-                                        class="arrow-btn"><i class="fa-regular fa-arrow-up-right"></i></span></a>
-                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -537,858 +446,609 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
         </div>
     </section>
 
- <!-- Team Section Start -->
-        <section class="team-section-3 fix section-padding">
-            <div class="container-fluid">
-                <div class="row g-4">
-                    <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".2s">
-                        <div class="team-card-items mt-0">
-                            <div class="team-image">
-                                <img src="assets/img/team/01.jpg" alt="img">
-                            </div>
-                            <div class="team-content">
-                                <h3><a href="team-details.html">Mr. Manoj Jeevagan</a></h3>
-                                <p>Web Traffic Ideator</p>
-                            </div>
-                            <div class="icon-shape">
-                                <img src="assets/img/team/icon-shape.png" alt="img">
-                                <div class="social-profile">
-                                    <ul>
-                                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                        <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                    </ul>
-                                    <span class="plus-btn"><i class="fas fa-share-alt"></i></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".4s">
-                        <div class="team-card-items mt-0">
-                            <div class="team-image">
-                                <img src="assets/img/team/02.jpg" alt="img">
-                            </div>
-                            <div class="team-content">
-                                <h3><a href="team-details.html">Mr. Deen Mohamed</a></h3>
-                                <p>Traffic Team Manager</p>
-                            </div>
-                            <div class="icon-shape">
-                                <img src="assets/img/team/icon-shape.png" alt="img">
-                                <div class="social-profile">
-                                    <ul>
-                                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                        <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                    </ul>
-                                    <span class="plus-btn"><i class="fas fa-share-alt"></i></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".6s">
-                        <div class="team-card-items mt-0">
-                            <div class="team-image">
-                                <img src="assets/img/team/03.jpg" alt="img">
-                            </div>
-                            <div class="team-content">
-                                <h3><a href="team-details.html">Mr. Ajith Kumar</a></h3>
-                                <p>Web Team Lead</p>
-                            </div>
-                            <div class="icon-shape">
-                                <img src="assets/img/team/icon-shape.png" alt="img">
-                                <div class="social-profile">
-                                    <ul>
-                                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                        <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                    </ul>
-                                    <span class="plus-btn"><i class="fas fa-share-alt"></i></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".8s">
-                        <div class="team-card-items mt-0">
-                            <div class="team-image">
-                                <img src="assets/img/team/04.jpg" alt="img">
-                            </div>
-                            <div class="team-content">
-                                <h3><a href="team-details.html">Mrs. Shanthini</a></h3>
-                                <p>Traffic Team Co-ordinator</p>
-                            </div>
-                            <div class="icon-shape">
-                                <img src="assets/img/team/icon-shape.png" alt="img">
-                                <div class="social-profile">
-                                    <ul>
-                                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                        <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                    </ul>
-                                    <span class="plus-btn"><i class="fas fa-share-alt"></i></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                </div>
-            </div>
-        </section>
+    <!-- why-choose -s-->
 
 
-    <!-- Case Study Section Start -->
-    <section class="case-study-section fix section-padding">
-        <div class="overlay-shape">
-            <img src="assets/img/case-studies/overlay-shape.png" alt="img">
-        </div>
-        <div class="left-shape float-bob-x">
-            <img src="assets/img/case-studies/left-shape.png" alt="img">
-        </div>
-        <div class="right-shape float-bob-x">
-            <img src="assets/img/case-studies/right-shaape.png" alt="img">
-        </div>
+
+    <section class="audience-section fix section-padding" id="why-choose-us">
         <div class="container">
-            <div class="section-title-area">
-                <div class="section-title">
-                    <div class="sub-title wow fadeInUp">
-                        <span>Case Studies</span>
-                    </div>
-                    <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                        We Are A Creative Digital <br>
-                        Marketing Agency
-                    </h2>
-                </div>
-                <div class="main-button wow fadeInUp" data-wow-delay=".5s">
-                    <a href="about.html"> <span class="theme-btn"> EXPLORE MORE </span><span class="arrow-btn"><i
-                                class="fa-regular fa-arrow-up-right"></i></span></a>
 
+            <div class="col-lg-12 mb-5">
+                <div class="about-content text-center">
+                    <div class="section-title">
+                        <div class="sub-title bg-color-2">
+                            <span>Why Choose Us</span>
+                        </div>
+                        <!-- <h2 class="mb-5">Our Dedicated Expert Team</h2> -->
+                    </div>
                 </div>
             </div>
-            <div class="case-study-wrapper">
-                <div class="row">
-                    <div class="col-xxl-6 wow fadeInUp">
-                        <div class="case-study-box-items">
-                            <div class="thumb">
-                                <img src="assets/img/case-studies/01.jpg" alt="img">
-                                <div class="post-box-items">
-                                    <ul>
-                                        <li>
-                                            <a href="project-details.html">Real-time Analytics <i
-                                                    class="fa-regular fa-arrow-up-right"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="project-details.html">Social <i
-                                                    class="fa-regular fa-arrow-up-right"></i></a>
-                                        </li>
-                                    </ul>
-                                    <ul>
-                                        <li>
-                                            <a href="project-details.html">Agile Advance <i
-                                                    class="fa-regular fa-arrow-up-right"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="project-details.html">Advance <i
-                                                    class="fa-regular fa-arrow-up-right"></i></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <h3 class="project-title">
-                                    <a href="project-details.html">
-                                        <img src="assets/img/case-studies/icon.png" alt="img">
-                                        Rising Stars Obscure
-                                    </a>
-                                </h3>
-                                <span class="number">01</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xxl-6">
-                        <div class="main-box">
-                            <div class="box wow fadeInUp">
-                                <div class="title-items">
-                                    <h3><a href="project-details.html">Digital Marketing</a></h3>
-                                    <span class="number">02</span>
-                                </div>
-                                <span class="number-hover">02</span>
-                                <div class="project-content">
-                                    <h3><a href="project-details.html">Digital Marketing</a></h3>
-                                    <p>
-                                        Reprehendeirure irit in volut
-                                        ate velit esse cillum dolDuis aute irure dolor in ore
-                                    </p>
-                                    <a href="project-details.html" class="link-btn">Read More <i
-                                            class="fa-regular fa-arrow-right-long"></i></a>
-                                </div>
-                            </div>
-                            <div class="box bg-1 wow fadeInUp wow" data-wow-delay=".2s">
-                                <div class="title-items">
-                                    <h3><a href="project-details.html">Instantly Analyze</a></h3>
-                                    <span class="number">03</span>
-                                </div>
-                                <span class="number-hover">03</span>
-                                <div class="project-content">
-                                    <h3><a href="project-details.html">Instantly Analyze</a></h3>
-                                    <p>
-                                        Reprehendeirure irit in volut
-                                        ate velit esse cillum dolDuis aute irure dolor in ore
-                                    </p>
-                                    <a href="project-details.html" class="link-btn">Read More <i
-                                            class="fa-regular fa-arrow-right-long"></i></a>
-                                </div>
-                            </div>
-                            <div class="box bg-2 active wow fadeInUp wow" data-wow-delay=".4s">
-                                <div class="title-items">
-                                    <h3><a href="project-details.html">Web & Mobile</a></h3>
-                                    <span class="number">04</span>
-                                </div>
-                                <span class="number-hover">04</span>
-                                <div class="project-content">
-                                    <h3><a href="project-details.html">Web & Mobile</a></h3>
-                                    <p>
-                                        Reprehendeirure irit in volut
-                                        ate velit esse cillum dolDuis aute irure dolor in ore
-                                    </p>
-                                    <a href="project-details.html" class="link-btn">Read More <i
-                                            class="fa-regular fa-arrow-right-long"></i></a>
-                                </div>
-                            </div>
-                            <div class="box bg-3 wow fadeInUp wow" data-wow-delay=".6s">
-                                <div class="title-items">
-                                    <h3><a href="project-details.html">Email marketing</a></h3>
-                                    <span class="number">05</span>
-                                </div>
-                                <span class="number-hover">05</span>
-                                <div class="project-content">
-                                    <h3><a href="project-details.html">Email marketing</a></h3>
-                                    <p>
-                                        Reprehendeirure irit in volut
-                                        ate velit esse cillum dolDuis aute irure dolor in ore
-                                    </p>
-                                    <a href="project-details.html" class="link-btn">Read More <i
-                                            class="fa-regular fa-arrow-right-long"></i></a>
-                                </div>
-                            </div>
-                        </div>
+
+            <!-- GRID -->
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="gradient-card g1">
+                        <p>
+                            We don’t chase traffic — we engineer discoverability.
+                            Real visibility where your customers actually search.
+                        </p>
                     </div>
                 </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="gradient-card g2">
+                        <p>
+                            Built for today’s search, not yesterday’s SEO.
+                            Intent, voice, location, and AI-driven discovery.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="gradient-card g3">
+                        <p>
+                            Not guesswork — data speaks at Inymart Labs.
+                            Measurable outcomes backed by real analytics.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="gradient-card g4">
+                        <p>
+                            Visible + Reachable + Clickable + Buyable.
+                            A growth formula designed for conversions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="gradient-card g5">
+                        <p>
+                            Clear reporting and measurable growth —
+                            no confusing jargon or vanity metrics.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="gradient-card g6">
+                        <p>
+                            Traffic without intent is noise.
+                            We bring visitors who are ready to engage, enquire, and convert. 
+                        </p>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
+    <!-- Team Section Start -->
+    <section id="team" class="team-section-3 fix section-padding">
+        <div class="container-fluid">
 
-    <!-- Pricing Section Start -->
-    <section class="pricing-section fix section-padding section-bg">
-        <div class="left-shape float-bob-y">
+            <div class="col-lg-12 mb-5">
+                <div class="about-content text-center">
+                    <div class="section-title">
+                        <div class="sub-title bg-color-2">
+                            <span>Our Team</span>
+                        </div>
+                        <!-- <h2 class="mb-5">Our Dedicated Expert Team</h2> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- TEAM MEMBER -->
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                    <div class="team-card-items mt-0">
+                        <div class="team-image">
+                            <img src="assets/img/ceo.webp" alt="img">
+                        </div>
+                        <div class="team-content">
+                            <h3><a href="">Mr. Manoj Jeevagan</a></h3>
+                            <p>Web Traffic Ideator</p>
+                        </div>
+                        <div class="icon-shape">
+                            <img src="assets/img/team/icon-shape.png" alt="img">
+                            <div class="social-profile">
+                                <ul class="team-links">
+                                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                                </ul>
+                                <span class="plus-btn"><a href="https://www.linkedin.com/in/manojjeevagan/" target="_blank"><i class="fab fa-linkedin-in"></i></a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEAM MEMBER -->
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                    <div class="team-card-items mt-0">
+                        <div class="team-image">
+                            <img src="assets/img/deen.png" alt="img">
+                        </div>
+                        <div class="team-content">
+                            <h3><a href="">Mr. Deen Mohamed</a></h3>
+                            <p>Traffic Team Manager</p>
+                        </div>
+                        <div class="icon-shape">
+                            <img src="assets/img/team/icon-shape.png" alt="img">
+                            <div class="social-profile">
+                                <ul class="team-links">
+                                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                                </ul>
+                                <span class="plus-btn"><a href="https://www.linkedin.com/in/deen-mohamed-j-54878133a/" target="_blank"><i class="fab fa-linkedin-in"></i></a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEAM MEMBER -->
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                    <div class="team-card-items mt-0">
+                        <div class="team-image">
+                            <img src="assets/img/ajith-web-lead2.png" alt="img">
+                        </div>
+                        <div class="team-content">
+                            <h3><a href="">Mr. Ajith Kumar</a></h3>
+                            <p>Web Team Lead</p>
+                        </div>
+                        <div class="icon-shape">
+                            <img src="assets/img/team/icon-shape.png" alt="img">
+                            <div class="social-profile">
+                                <ul class="team-links">
+                                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                                </ul>
+                                <span class="plus-btn"><a href="https://www.linkedin.com/in/ajith-kumar-556a4a265?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin-in"></i></a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEAM MEMBER -->
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                    <div class="team-card-items mt-0">
+                        <div class="team-image">
+                            <img src="assets/img/shan.png" alt="img">
+                        </div>
+                        <div class="team-content">
+                            <h3><a href="">Ms. Shanthini</a></h3>
+                            <p>Traffic Team Co-ordinator</p>
+                        </div>
+                        <div class="icon-shape">
+                            <img src="assets/img/team/icon-shape.png" alt="img">
+                            <div class="social-profile">
+                                <ul class="team-links">
+                                    <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                                </ul>
+                                <span class="plus-btn"><a href="https://www.linkedin.com/in/shanthini-ananthan-2953a2248/" target="_blank"><i class="fab fa-linkedin-in"></i></a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- map section -->
+
+    <div class="col-lg-12 ">
+        <div class="about-content text-center">
+            <div class="section-title">
+                <div class="sub-title bg-color-2">
+                    <span>Our Clients Presence</span>
+                </div>
+                <!-- <h2 class="mb-5">Our Dedicated Expert Team</h2> -->
+            </div>
+        </div>
+    </div>
+    <section class="global-presence">
+
+        <!-- Background -->
+        <div class="map-bg"></div>
+
+        <!-- CITY PINS -->
+        <div class="pin pin-usa" style="--phase: 0s">
+            <span class="pulse"></span>
+            <div class="tooltip">USA</div>
+        </div>
+
+        <div class="pin pin-india" style="--phase: 2.1s">
+            <span class="pulse"></span>
+            <div class="tooltip">INDIA</div>
+        </div>
+
+        <div class="pin pin-dubai" style="--phase: 1.3s">
+            <span class="pulse"></span>
+            <div class="tooltip">UAE</div>
+        </div>
+
+        <div class="pin pin-aus" style="--phase: 1.8s">
+            <span class="pulse"></span>
+            <div class="tooltip">AUSTRALIA </div>
+        </div>
+
+        <div class="pin pin-uk" style="--phase: 2.3s">
+            <span class="pulse"></span>
+            <div class="tooltip">UNITED KINGDOM</div>
+        </div>
+
+
+        <!-- AMBIENT FX -->
+        <div class="comet comet-1"></div>
+        <div class="comet comet-2"></div>
+        <div class="rocket"></div>
+
+    </section>
+    <!-- map-section-end -->
+
+    <!-- pricing end -->
+    <section class="pricing-section section-padding" id="services">
+        <!-- <div class="left-shape float-bob-y">
             <img src="assets/img/pricing-left.png" alt="img">
-        </div>
-        <div class="right-shape float-bob-y">
-            <img src="assets/img/pricing-right.png" alt="img">
-        </div>
+        </div> -->
         <div class="container">
             <div class="row">
-                <div class="col-xl-4">
-                    <div class="pricing-content">
+                <div class="col-lg-12 mb-3">
+                    <div class="about-content text-center">
                         <div class="section-title">
-                            <div class="sub-title bg-color-2 wow fadeInUp">
-                                <span>OUR PRICNG PLAN</span>
+                            <div class="sub-title bg-color-2">
+                                <span>Visibility Solutions</span>
                             </div>
-                            <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                                Our awesome <br> Pricing Plan
-                            </h2>
-                        </div>
-                        <div class="pricing-tab-header mt-4 mt-md-0">
-                            <div class="arrow-shape">
-                                <img src="assets/img/arrow.png" alt="img">
-                            </div>
-                            <ul class="nav" role="tablist">
-                                <li class="nav-item wow fadeInUp" data-wow-delay=".3s" role="presentation">
-                                    <a href="#monthly" data-bs-toggle="tab" class="nav-link active" aria-selected="true"
-                                        role="tab">
-                                        Monthly
-                                    </a>
-                                </li>
-                                <li class="nav-item wow fadeInUp" data-wow-delay=".5s" role="presentation">
-                                    <a href="#yearly" data-bs-toggle="tab" class="nav-link" aria-selected="false"
-                                        role="tab" tabindex="-1">
-                                        Yearly
-                                    </a>
-                                </li>
-                            </ul>
-                            <div class="save-text">
-                                Save 25%
-                            </div>
+                            <!-- <h2 class="mb-5">Experience Unmatched IT Excellence</h2> -->
                         </div>
                     </div>
                 </div>
-                <div class="col-xl-8">
+                <div class="col-xl-12">
                     <div class="tab-content">
                         <div id="monthly" class="tab-pane fade show active" role="tabpanel">
                             <div class="row g-4">
-                                <div class="col-xl-6 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
-                                    <div class="pricing-box-items">
-                                        <div class="pricing-header">
-                                            <div class="content">
-                                                <h4>Premium Plans</h4>
-                                                <h2>$99 <sub>/ Month</sub></h2>
-                                            </div>
-                                            <div class="icon">
-                                                <img src="assets/img/cloud.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <ul class="price-list">
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> 100 GB SSD
-                                                    Storage</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Weekly
-                                                    Backups</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Unlimited Free
-                                                    SSL</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> 24/7 system
-                                                    Monitoring</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Free Domain
-                                                    ($9.99 value)</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1 color-2"><i class="fa-solid fa-xmark"></i>
-                                                    Dedicated IP Address</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1 color-2"><i class="fa-solid fa-xmark"></i> 20+
-                                                    Payment Methods</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                        </ul>
-                                        <div class="price-button">
-                                            <a href="pricing.html" class="theme-btn">Get Started Now <i
-                                                    class="fa-regular fa-arrow-right-long"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+                                <div class="col-xl-4 col-lg-4 col-md-4 wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
                                     <div class="pricing-box-items style-2">
                                         <div class="pricing-header">
                                             <div class="content">
-                                                <h4>Extended Plan</h4>
-                                                <h2>$149 <sub>/ Month</sub></h2>
+                                                <h4 class="">Basic Package</h4>
+                                                <!-- <h2>$99 <sub>/ Month</sub></h2> -->
                                             </div>
-                                            <div class="icon">
-                                                <img src="assets/img/cloud.png" alt="img">
-                                            </div>
+                                            <!-- <div class="icon">
+                                                <img src="assets/img/cloud.png" alt="img" width="90">
+                                            </div> -->
                                         </div>
                                         <ul class="price-list">
                                             <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> 100 GB SSD
-                                                    Storage</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Google Business Profile Setup & Verification</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
                                             </li>
                                             <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Weekly
-                                                    Backups</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Location-Based Keyword Research</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
                                             </li>
                                             <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Unlimited Free
-                                                    SSL</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Business Category & Service Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
                                             </li>
                                             <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> 24/7 system
-                                                    Monitoring</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Optimized Business Description</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
                                             </li>
                                             <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Free Domain
-                                                    ($9.99 value)</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i> Google Map Ranking Optimization (Local SEO Signals)
+
+                                                </span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
                                             </li>
                                             <li>
-                                                <span class="price-1 color-2"><i class="fa-solid fa-xmark"></i>
-                                                    Dedicated IP Address</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Geo-Tagged Image Upload & Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
                                             </li>
                                             <li>
-                                                <span class="price-1 color-2"><i class="fa-solid fa-xmark"></i> 20+
-                                                    Payment Methods</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>NAP Accuracy (Name, Address, Phone Consistency)</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Customer Review Strategy (Google Reviews)</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Online Reputation Management (Google + Other Review Platforms)
+
+                                                </span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Business Presence on Other Review Websites</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Local Business Visibility Tracking & Monitoring</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Calls, Directions & Enquiry Performance Analysis</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
                                             </li>
                                         </ul>
                                         <div class="price-button">
-                                            <a href="pricing.html" class="theme-btn">Get Started Now <i
-                                                    class="fa-regular fa-arrow-right-long"></i></a>
+                                            <a href="#" class="theme-btn  popup-trigger" data-plan="Basic Package">Get Started Now <i class="fa-regular fa-arrow-right-long"></i></a>
                                         </div>
+                                        <!-- popup -->
+
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 col-lg-4 col-md-4 wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                    <div class="pricing-box-items style-2">
+                                        <div class="pricing-header">
+                                            <div class="content">
+                                                <h4 class="">Premium Package</h4>
+                                                <!-- <h2>$149 <sub>/ Month</sub></h2> -->
+                                            </div>
+                                            <!-- <div class="icon">
+                                                <img src="assets/img/cloud.png" alt="img" width="90">
+                                            </div> -->
+                                        </div>
+                                        <ul class="price-list">
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Complete Website SEO Audit</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Advanced Keyword & Search Intent Research</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>On-Page SEO Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Technical SEO Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Link Building/Backlinks</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Google Business Profile Advanced Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Content Optimization for Search & Users</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Voice Search Optimization (Alexa, Siri, Google Assistant)</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>AI Engine search optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Schema Markup & Structured Data Implementation</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Online Reputation & Brand Authority Management</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Enquiries/calls/conversions
+                                                </span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                        </ul>
+                                        <div class="price-button">
+                                            <a href="#" class="theme-btn  popup-trigger" data-plan="Premium Package">Get Started Now <i class="fa-regular fa-arrow-right-long"></i></a>
+                                        </div>
+                                        <!-- popup -->
+
+                                    </div>
+                                </div>
+                                <div class="col-xl-4 col-lg-4 col-md-4 wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                    <div class="pricing-box-items style-2">
+                                        <div class="pricing-header">
+                                            <div class="content">
+                                                <h4 class="">Ecommerce Package</h4>
+                                                <!-- <h2>$149 <sub>/ Month</sub></h2> -->
+                                            </div>
+                                            <!-- <div class="icon">
+                                                <img src="assets/img/cloud.png" alt="img" width="90">
+                                            </div> -->
+                                        </div>
+                                        <ul class="price-list">
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Complete Ecommerce Website SEO Audit</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Product & Category Keyword + Search Intent Research</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Product Page SEO Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Category Page Structure & Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1"><i class="fa-regular fa-check"></i>Technical SEO for Ecommerce Platforms</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Off Page Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Answer Engine Optimization (AEO) for Products & FAQs</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Generative Engine Optimization (GEO) for AI Search Visibility</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Schema Markup for Products (Price, Rating, Availability)</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Site Speed & Performance Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Customer Reviews & Trust Signal Optimization</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                            <li>
+                                                <span class="price-1 color-2"><i class="fa-solid fa-check"></i>Sales, Traffic & Conversion Performance Tracking</span>
+                                                <!-- <span class="icon"><i class="fa-regular fa-circle-question"></i></span> -->
+                                            </li>
+                                        </ul>
+                                        <div class="price-button">
+                                            <a href="#" class="theme-btn  popup-trigger" data-plan="Ecommerce Package">Get Started Now <i class="fa-regular fa-arrow-right-long"></i></a>
+                                        </div>
+                                        <!-- popup -->
+
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div id="yearly" class="tab-pane fade" role="tabpanel">
-                            <div class="row g-4">
-                                <div class="col-xl-6 col-lg-6 col-md-6">
-                                    <div class="pricing-box-items">
-                                        <div class="pricing-header">
-                                            <div class="content">
-                                                <h4>Premium Plans</h4>
-                                                <h2>$99 <sub>/ Month</sub></h2>
-                                            </div>
-                                            <div class="icon">
-                                                <img src="assets/img/cloud.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <ul class="price-list">
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> 100 GB SSD
-                                                    Storage</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Weekly
-                                                    Backups</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Unlimited Free
-                                                    SSL</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> 24/7 system
-                                                    Monitoring</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Free Domain
-                                                    ($9.99 value)</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1 color-2"><i class="fa-solid fa-xmark"></i>
-                                                    Dedicated IP Address</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1 color-2"><i class="fa-solid fa-xmark"></i> 20+
-                                                    Payment Methods</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                        </ul>
-                                        <div class="price-button">
-                                            <a href="pricing.html" class="theme-btn">Get Started Now <i
-                                                    class="fa-regular fa-arrow-right-long"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6 col-lg-6 col-md-6">
-                                    <div class="pricing-box-items style-2">
-                                        <div class="pricing-header">
-                                            <div class="content">
-                                                <h4>Extended Plan</h4>
-                                                <h2>$149 <sub>/ Month</sub></h2>
-                                            </div>
-                                            <div class="icon">
-                                                <img src="assets/img/cloud.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <ul class="price-list">
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> 100 GB SSD
-                                                    Storage</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Weekly
-                                                    Backups</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Unlimited Free
-                                                    SSL</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> 24/7 system
-                                                    Monitoring</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1"><i class="fa-regular fa-check"></i> Free Domain
-                                                    ($9.99 value)</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1 color-2"><i class="fa-solid fa-xmark"></i>
-                                                    Dedicated IP Address</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                            <li>
-                                                <span class="price-1 color-2"><i class="fa-solid fa-xmark"></i> 20+
-                                                    Payment Methods</span>
-                                                <span class="icon"><i class="fa-regular fa-circle-question"></i></span>
-                                            </li>
-                                        </ul>
-                                        <div class="price-button">
-                                            <a href="pricing.html" class="theme-btn">Get Started Now <i
-                                                    class="fa-regular fa-arrow-right-long"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
     </section>
+    <!-- pricing end -->
 
     <!-- Testimonial Section Start -->
-    <section class="testimonial-section fix section-padding">
+
+
+    <section class="testimonial-section fix section-padding" style="padding-top:5px">
         <div class="container">
-            <div class="testimonial-wrapper">
-                <div class="section-title-area">
-                    <div class="section-title">
-                        <div class="sub-title bg-color-2 wow fadeInUp">
-                            <span>TESTIMONIALS</span>
-                        </div>
-                        <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                            What our awesome <br> customers say
-                        </h2>
+
+            <div class="section-title-area text-center mb-5" style="justify-content: center;">
+                <div class="section-title">
+                    <div class="sub-title bg-color-2">
+                        <span>TESTIMONIALS</span>
                     </div>
-                    <p class="wow fadeInUp" data-wow-delay=".5s">
-                        Every client has a story. Listen to the people <br>whose journeys touched us the most.
-                    </p>
+                    <h2 style="font-size:38px">
+                        What our awesome customers say
+                    </h2>
                 </div>
-                <div class="row">
-                    <div class="col-xl-2 col-lg-4">
-                        <div class="testimonial-left wow fadeInUp" data-wow-delay=".3s">
-                            <div class="client-img">
-                                <img src="assets/img/testimonial/10.png" alt="img">
-                                <div class="content">
-                                    <div class="star">
-                                        <i class="fa-solid fa-star"></i>
-                                        <i class="fa-solid fa-star"></i>
-                                        <i class="fa-solid fa-star"></i>
-                                        <i class="fa-solid fa-star"></i>
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <p>15k+(reviews)</p>
-                                </div>
-                            </div>
-                            <div class="array-button wow fadeInUp" data-wow-delay=".5s">
-                                <button class="array-prev"><i class="fa-regular fa-arrow-left-long"></i></button>
-                                <button class="array-next"><i class="fa-regular fa-arrow-right-long"></i></button>
+            </div>
+
+            <div class="testimonial-slider-row">
+
+                <button class="testimoniall-nav testimonial-prev">
+                    <i class="fa-regular fa-arrow-left-long"></i>
+                </button>
+
+                <div class="swiper testimoniall-slider">
+                    <div class="swiper-wrapper">
+
+                        <div class="swiper-slide">
+                            <div class="video-testimonial">
+                                <iframe src="https://www.youtube.com/embed/8LSt8_11wbQ" allowfullscreen></iframe>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-xl-10 col-lg-8">
-                        <div class="swiper testimonial-slider">
-                            <div class="swiper-wrapper">
-                                <div class="swiper-slide">
-                                    <div class="testimonial-box-items">
-                                        <div class="icon">
-                                            <img src="assets/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="assets/img/testimonial/01.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="assets/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Esther Howard</h5>
-                                                <span>Nursing Assistant</span>
-                                            </div>
-                                            <p>
-                                               Inymartlabs didn’t just fix our website… they brought our business back to life
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="testimonial-box-items">
-                                        <div class="icon">
-                                            <img src="assets/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="assets/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="assets/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Courtney Henry</h5>
-                                                <span>Nursing Assistant</span>
-                                            </div>
-                                            <p>
-                                                For the first time, we felt our hard work was finally reaching the right people.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="testimonial-box-items">
-                                        <div class="icon">
-                                            <img src="assets/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="assets/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="assets/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Courtney Henry</h5>
-                                                <span>Nursing Assistant</span>
-                                            </div>
-                                            <p>
-                                                For the first time, we felt our hard work was finally reaching the right people.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="testimonial-box-items">
-                                        <div class="icon">
-                                            <img src="assets/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="assets/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="assets/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Courtney Henry</h5>
-                                                <span>Nursing Assistant</span>
-                                            </div>
-                                            <p>
-                                                For the first time, we felt our hard work was finally reaching the right people.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="testimonial-box-items">
-                                        <div class="icon">
-                                            <img src="assets/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="assets/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="assets/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Courtney Henry</h5>
-                                                <span>Nursing Assistant</span>
-                                            </div>
-                                            <p>
-                                                For the first time, we felt our hard work was finally reaching the right people.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="testimonial-box-items">
-                                        <div class="icon">
-                                            <img src="assets/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="assets/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="assets/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Courtney Henry</h5>
-                                                <span>Nursing Assistant</span>
-                                            </div>
-                                            <p>
-                                                For the first time, we felt our hard work was finally reaching the right people.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="testimonial-box-items">
-                                        <div class="icon">
-                                            <img src="assets/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="assets/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="assets/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Courtney Henry</h5>
-                                                <span>Nursing Assistant</span>
-                                            </div>
-                                            <p>
-                                                For the first time, we felt our hard work was finally reaching the right people.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="testimonial-box-items">
-                                        <div class="icon">
-                                            <img src="assets/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="assets/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="assets/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Courtney Henry</h5>
-                                                <span>Nursing Assistant</span>
-                                            </div>
-                                            <p>
-                                                For the first time, we felt our hard work was finally reaching the right people.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="swiper-slide">
-                                    <div class="testimonial-box-items">
-                                        <div class="icon">
-                                            <img src="assets/img/testimonial/icon.png" alt="img">
-                                        </div>
-                                        <div class="testimonial-img">
-                                            <img src="assets/img/testimonial/02.png" alt="img">
-                                            <div class="shape-img">
-                                                <img src="assets/img/testimonial/shape.png" alt="img">
-                                            </div>
-                                        </div>
-                                        <div class="content">
-                                            <div class="client-info">
-                                                <div class="star">
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                    <i class="fa-solid fa-star"></i>
-                                                </div>
-                                                <h5>Courtney Henry</h5>
-                                                <span>Nursing Assistant</span>
-                                            </div>
-                                            <p>
-                                                
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
+
+                        <div class="swiper-slide">
+                            <div class="video-testimonial">
+                                <iframe src="https://www.youtube.com/embed/8LSt8_11wbQ" allowfullscreen></iframe>
                             </div>
                         </div>
+
+                        <div class="swiper-slide">
+                            <div class="video-testimonial">
+                                <iframe src="https://www.youtube.com/embed/8LSt8_11wbQ" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
+
+                <button class="testimoniall-nav testimonial-next">
+                    <i class="fa-regular fa-arrow-right-long"></i>
+                </button>
+
             </div>
         </div>
     </section>
 
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            new Swiper(".testimoniall-slider", {
+                slidesPerView: 3,
+                spaceBetween: 20,
+                loop: true,
+                speed: 600,
+
+                navigation: {
+                    nextEl: ".testimonial-next",
+                    prevEl: ".testimonial-prev",
+                },
+
+                breakpoints: {
+                    0: {
+                        slidesPerView: 1
+                    },
+                    768: {
+                        slidesPerView: 2
+                    },
+                    1200: {
+                        slidesPerView: 3
+                    }
+                }
+            });
+        });
+    </script>
+
+
+
+
     <!-- Contact Section Start -->
-    <section class="contact-section fix section-padding">
+    <section id="contact" class="contact-section fix section-padding mb-5">
         <div class="container">
             <div class="section-title-area">
                 <div class="section-title">
-                    <div class="sub-title bg-color-3 wow fadeInUp">
+                    <!-- <div class="sub-title bg-color-3 wow fadeInUp">
                         <span class="wow fadeInUp">Contact us</span>
-                    </div>
-                    <h2 class="text-white wow fadeInUp" data-wow-delay=".3s">
-                        How can we help you today?
-                    </h2>
+                    </div> -->
+                    <h3 class="text-white wow fadeInUp" data-wow-delay=".3s">
+                        Visit Our Space! A place where ideas become results.
+                    </h3>
                 </div>
-                <p class="white-text wow fadeInUp" data-wow-delay=".5s">
-                    The a long established fact that a reader will be <br> distracted the readable content of page when
-                    <br> looking at layout the point.
-                </p>
+                <!-- <p class="white-text wow fadeInUp" data-wow-delay=".5s">
+                    Visit Our Space <br> A place where ideas become results.
+
+                </p> -->
             </div>
             <div class="contact-wrapper">
                 <div class="row g-4">
                     <div class="col-xl-6">
                         <div class="contact-form-area">
                             <h3>Get in Touch</h3>
-                            <form action="#" id="contact-form" method="POST">
+                            <form action="mail.php" id="contact-form" method="POST">
                                 <div class="row g-4">
                                     <div class="col-lg-6">
                                         <div class="form-clt">
@@ -1407,13 +1067,13 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                                     </div>
                                     <div class="col-lg-6">
                                         <div class="form-clt">
-                                            <select name="orderby" class="single-select" aria-label="Shop order">
+                                            <select name="subject" class="single-select" aria-label="Shop order">
                                                 <option value="subject" selected="selected">Subject</option>
-                                                <option value="complain">Complain</option>
-                                                <option value="greetings">Greetings</option>
-                                                <option value="date">Expire Date</option>
-                                                <option value="price">About Price</option>
-                                                <option value="order">About order</option>
+                                                <option value="complain">Website</option>
+                                                <option value="greetings">SEO</option>
+                                                <option value="date">AEO</option>
+                                                <option value="price">GEO</option>
+                                                <option value="order">Other</option>
                                             </select>
                                         </div>
                                     </div>
@@ -1422,7 +1082,7 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                                             <textarea name="message" id="message" placeholder="Messages"></textarea>
                                         </div>
                                     </div>
-                                    <div class="col-12">
+                                    <!-- <div class="col-12">
                                         <div class="form-check">
                                             <input class="form-check-input" type="checkbox" value=""
                                                 id="flexCheckChecked" checked="">
@@ -1430,10 +1090,10 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                                                 Collaboratively formulate principle capital. Progressively evolve user
                                             </label>
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <div class="col-lg-12">
                                         <button type="submit" class="theme-btn">
-                                            Submit Now
+                                            SEND TO INYMART LABS
                                             <i class="fa-solid fa-arrow-right ms-1"></i>
                                         </button>
                                     </div>
@@ -1443,9 +1103,9 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                     </div>
                     <div class="col-xl-6">
                         <div class="contact-map">
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6678.7619084840835!2d144.9618311901502!3d-37.81450084255415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642b4758afc1d%3A0x3119cc820fdfc62e!2sEnvato!5e0!3m2!1sen!2sbd!4v1641984054261!5m2!1sen!2sbd"
-                                style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            <!-- <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.918103359601!2d78.68172561483672!3d10.817579261390653!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baaf5d5cb148e67%3A0x492170b1a0b0b1f8!2sInymart%20Institute%20of%20Digital%20Learning's%20%7CTop%20Digital%20Marketing%20Course%20In%20India%20and%20Best%20Digital%20Marketing%20Course!5e0!3m2!1sen!2sin!4v1598682848380!5m2!1sen!2sin"
+                                style="border:0;" allowfullscreen="" loading="lazy"></iframe> -->
 
                             <div class="contact-info-wrapper">
                                 <h2>Contact Info</h2>
@@ -1467,7 +1127,7 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                                     </div>
                                     <div class="content">
                                         <h3>
-                                            Gregory Cartwright, 4059 <br> Carling Avenue, Ugglebarnby
+                                            No.17, C3, 3rd Floor, Ayodhya Complex, Thennur High Road, Srinivasapuram, Tennur, Tiruchirappalli, Tamil Nadu 620017.
                                         </h3>
                                     </div>
                                 </div>
@@ -1477,7 +1137,7 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                                     </div>
                                     <div class="content">
                                         <h3>
-                                            <a href="tel:61086660112">+6108-666-0112</a>
+                                            <a href="tel:9994723446">+91 9994723446</a>
                                         </h3>
                                     </div>
                                 </div>
@@ -1487,34 +1147,13 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                                     </div>
                                     <div class="content">
                                         <h3>
-                                            <a href="mailto::info@example.com">info@example.com</a>
+                                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ceo@inymartlabs.com" target="_blank" style="text-transform: none;">ceo@inymartlabs.com</a>
                                         </h3>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cta Section Start -->
-    <section class="cta-section section-bg section-padding pb-0">
-        <div class="rokect-shape float-bob-y">
-            <img src="assets/img/rokect.png" alt="img">
-        </div>
-        <div class="container">
-            <div class="cta-wrapper bg-cover" style="background-image: url('assets/img/cta-bg.jpg');">
-                <div class="cta-img wow img-custom-anim-left" data-wow-duration="1.5s" data-wow-delay="0.3s">
-                    <img src="assets/img/cta-img.png" alt="img">
-                </div>
-                <h2 class="wow fadeInUp" data-wow-delay=".3s">
-                    Stay Connected With <br> Cutting Edge IT
-                </h2>
-                <div class="main-button wow fadeInUp" data-wow-delay=".5s">
-                    <a href="contact.html"> <span class="theme-btn"> talk TO A SPECIALIST </span><span
-                            class="arrow-btn"><i class="fa-regular fa-arrow-up-right"></i></span></a>
                 </div>
             </div>
         </div>
@@ -1525,60 +1164,58 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
         <div class="container">
             <div class="footer-widgets-wrapper">
                 <div class="row">
-                    <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".2s">
+                    <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".2s">
                         <div class="single-footer-widget">
                             <div class="widget-head">
-                                <a href="index.html">
+                                <a href="index.php">
                                     <img src="assets/img/logo.png" alt="img" width="200">
                                 </a>
                             </div>
                             <div class="footer-content">
                                 <p>
-                                    Phasellus ultricies aliquam volutpat
-                                    ullamcorper laoreet neque, a lacinia
-                                    curabitur lacinia mollis
+                                    Inymart Labs is a next-generation Search Visibility & Web Traffic Generation company helping brands dominate Google Search, Google Maps, Voice Search and AI-based Search Engines such as ChatGPT, Gemini, Copilot, Perplexity, Claude, Grok and DeepSeek
                                 </p>
                                 <div class="social-icon d-flex align-items-center">
-                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                                    <a href="#"><i class="fab fa-twitter"></i></a>
-                                    <a href="#"><i class="fab fa-youtube"></i></a>
-                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="https://www.facebook.com/profile.php?id=61583856676865" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="https://www.instagram.com/inymart_labs/" target="_blank"><i class="fab fa-instagram"></i></a>
+                                    <a href="https://www.youtube.com/@InymartLabs" target="_blank"><i class="fab fa-youtube"></i></a>
+                                    <a href="https://www.linkedin.com/company/inymartlabs/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-4 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".4s">
+                    <div class="col-xl-4 col-lg-4 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".4s">
                         <div class="single-footer-widget">
                             <div class="widget-head">
                                 <h3>Quick Links</h3>
                             </div>
                             <ul class="list-area">
                                 <li>
-                                    <a href="about.html">
+                                    <a href="#about">
                                         <i class="fa-solid fa-chevrons-right"></i>
-                                        Inymart Labs About
+                                        About us
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="service.html">
+                                    <a href="#services">
                                         <i class="fa-solid fa-chevrons-right"></i>
-                                        Our Services
+                                        Services
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="news.html">
+                                    <a href="#why-choose-us">
                                         <i class="fa-solid fa-chevrons-right"></i>
-                                        Our Blogs
+                                        Why choose us
                                     </a>
                                 </li>
-                                <li>
+                                <!-- <li>
                                     <a href="faq.html">
                                         <i class="fa-solid fa-chevrons-right"></i>
                                         FAQ’S
                                     </a>
-                                </li>
+                                </li> -->
                                 <li>
-                                    <a href="contact.html">
+                                    <a href="#contact">
                                         <i class="fa-solid fa-chevrons-right"></i>
                                         Contact Us
                                     </a>
@@ -1586,7 +1223,7 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                             </ul>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".6s">
+                    <!-- <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".6s">
                         <div class="single-footer-widget">
                             <div class="widget-head">
                                 <h3>Recent Posts</h3>
@@ -1632,8 +1269,8 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-xl-3 col-lg-4 col-md-6 ps-xl-5 wow fadeInUp" data-wow-delay=".8s">
+                    </div> -->
+                    <div class="col-xl-4 col-lg-4 col-md-6 ps-xl-5 wow fadeInUp" data-wow-delay=".8s">
                         <div class="single-footer-widget">
                             <div class="widget-head">
                                 <h3>Contact Us</h3>
@@ -1642,26 +1279,18 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
                                 <ul class="contact-info">
                                     <li>
                                         <i class="fa-regular fa-envelope"></i>
-                                        <a href="mailto:info@example.com">info@example.com</a>
+                                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ceo@inymartlabs.com" target="_blank">ceo@inymartlabs.com</a>
                                     </li>
                                     <li>
                                         <i class="fa-solid fa-phone-volume"></i>
-                                        <a href="tel:2086660112">+208-666-0112</a>
+                                        <a href="tel:919994723446">+91 9994723446</a>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-location"></i>
+                                        <a href="">No.17, C3, 3rd Floor, Ayodhya Complex, Thennur High Road, Srinivasapuram, Tennur, Tiruchirappalli, Tamil Nadu 620017.</a>
                                     </li>
                                 </ul>
-                                <div class="footer-input">
-                                    <input type="email" id="email2" placeholder="Your email address">
-                                    <button class="newsletter-btn" type="submit">
-                                        <i class="fa-regular fa-arrow-right-long"></i>
-                                    </button>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked"
-                                        checked="">
-                                    <label class="form-check-label" for="flexCheckChecked">
-                                        I agree to the <a href="contact.html">Privacy Policy.</a>
-                                    </label>
-                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -1672,17 +1301,17 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
             <div class="container">
                 <div class="footer-wrapper d-flex align-items-center justify-content-between">
                     <p class="wow fadeInLeft color-2" data-wow-delay=".3s">
-                        © All Copyright 2026 by Inymart Labs
+                        © 2026 Inymart Labs. All Rights Reserved.
                     </p>
                     <ul class="footer-menu wow fadeInRight" data-wow-delay=".5s">
                         <li>
-                            <a href="contact.html">
-                                Terms & Condition
+                            <a>
+                                Terms & Conditions
                             </a>
                         </li>
                         <li>
-                            <a href="contact.html">
-                                Privacy Policy
+                            <a>
+                                Privacy Policies
                             </a>
                         </li>
                     </ul>
@@ -1713,7 +1342,8 @@ We combine SEO + LEO + AEO + GEO to make your business discoverable everywhere y
     <!--<< Magnific Popup Js >>-->
     <script src="assets/js/jquery.magnific-popup.min.js"></script>
     <!--<< Wow Animation Js >>-->
-    
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
     <script src="assets/js/wow.min.js"></script>
     <!--<< Circle Progress Js >>-->
     <script src="assets/js/circle-progress.js"></script>
